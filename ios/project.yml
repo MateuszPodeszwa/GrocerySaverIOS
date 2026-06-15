@@ -1,0 +1,107 @@
+name: GrocerySaver
+options:
+  bundleIdPrefix: com.grocerysaver
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+configs:
+  Debug: debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_PREVIEWS: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  GrocerySaver:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: GrocerySaver
+        excludes:
+          - "Resources/Configuration/Secrets.xcconfig"
+    resources:
+      - path: GrocerySaver/Resources/Assets.xcassets
+      - path: GrocerySaver/Resources/StoreKit/GrocerySaver.storekit
+      - path: GrocerySaver/Resources/PrivacyInfo.xcprivacy
+    info:
+      path: GrocerySaver/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Grocery Saver
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: "Grocery Saver uses your camera to scan receipts so it can read items, prices, tax and totals."
+        NSPhotoLibraryUsageDescription: "Grocery Saver can read receipt photos from your library to add them to a scan."
+        NSPhotoLibraryAddUsageDescription: "Grocery Saver can save annotated receipt images to your library."
+        NSLocationWhenInUseUsageDescription: "Grocery Saver uses your location to tag receipts with the store you're at and compare nearby prices."
+        NSUserActivityTypes: []
+        GSPriceAPIBaseURL: "$(PRICE_API_BASE_URL)"
+        GSPriceAPIKey: "$(PRICE_API_KEY)"
+        GSCloudAIProvider: "$(CLOUD_AI_PROVIDER)"
+        GSAnthropicAPIKey: "$(ANTHROPIC_API_KEY)"
+        GSOpenAIAPIKey: "$(OPENAI_API_KEY)"
+        GSGeminiAPIKey: "$(GEMINI_API_KEY)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grocerysaver.app
+        PRODUCT_NAME: "Grocery Saver"
+        DEVELOPMENT_ASSET_PATHS: ""
+        SWIFT_EMIT_LOC_STRINGS: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+    configFiles:
+      Debug: GrocerySaver/Resources/Configuration/Base.xcconfig
+      Release: GrocerySaver/Resources/Configuration/Base.xcconfig
+    entitlements:
+      path: GrocerySaver/Resources/GrocerySaver.entitlements
+      properties:
+        com.apple.developer.applesignin:
+          - Default
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.grocerysaver.app
+
+  GrocerySaverTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: GrocerySaverTests
+    dependencies:
+      - target: GrocerySaver
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.grocerysaver.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+
+schemes:
+  GrocerySaver:
+    build:
+      targets:
+        GrocerySaver: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - GrocerySaverTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

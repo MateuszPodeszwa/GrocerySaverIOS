@@ -1,0 +1,19 @@
+// Base build configuration.
+//
+// Copy `Secrets.example.xcconfig` to `Secrets.xcconfig` (already in .gitignore)
+// and fill in real values before wiring up the live price-comparison API.
+// Until then these default to empty strings and PriceIntelligenceService
+// falls back to on-device-only comparisons.
+
+#include? "Secrets.xcconfig"
+
+PRICE_API_BASE_URL =
+PRICE_API_KEY =
+
+// Cloud-AI receipt parsing fallback (Anthropic / OpenAI / Gemini).
+// Provider is "anthropic" (default), "openai", or "gemini". Leave keys empty
+// to keep the cloud fallback disabled (on-device + heuristic still work).
+CLOUD_AI_PROVIDER = anthropic
+ANTHROPIC_API_KEY =
+OPENAI_API_KEY =
+GEMINI_API_KEY =

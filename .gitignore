@@ -1,0 +1,13 @@
+# Xcode
+ios/**/*.xcodeproj
+ios/**/xcuserdata/
+ios/**/.DS_Store
+ios/**/DerivedData/
+ios/**/build/
+ios/**/*.xcuserstate
+
+# Secrets
+ios/GrocerySaver/Resources/Configuration/Secrets.xcconfig
+
+# macOS
+.DS_Store
