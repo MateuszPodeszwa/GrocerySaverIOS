@@ -9,17 +9,17 @@ Built from an interactive design prototype into a deployment‑ready app — no
 mocks; every capability is wired to a real Apple framework.
 
 ## Highlights
-- 📸 **Receipt scanning** — Vision OCR → on‑device Apple Intelligence
+- **Receipt scanning** — Vision OCR → on‑device Apple Intelligence
   (Foundation Models), with a **cloud‑AI fallback** (Anthropic / OpenAI / Gemini)
   and a heuristic floor.
-- 🧠 **Sage** — conversational meal planning that prices every ingredient and
+- **Sage** — conversational meal planning that prices every ingredient and
   routes it to the cheapest store.
-- 🗺️ **Community price pool** — anonymous, consent‑gated CloudKit public DB;
+- **Community price pool** — anonymous, consent‑gated CloudKit public DB;
   GPS ⇄ receipt‑store cross‑checking; Apple Maps directions.
-- 💱 **Region & currency aware** — UK/EU/US…; never mixes currencies.
-- 📈 **Robust pricing** — recency/inflation handling, promo detection, median
+- **Region & currency aware** — UK/EU/US…; never mixes currencies.
+- **Robust pricing** — recency/inflation handling, promo detection, median
   aggregation, per‑store/per‑city granularity.
-- 🔐 **Sign in with Apple only**, **StoreKit 2** subscriptions, **GDPR/CCPA**
+- **Sign in with Apple only**, **StoreKit 2** subscriptions, **GDPR/CCPA**
   data export & delete.
 
 ## Where to start
